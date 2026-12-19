@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capability for the main window. All privileged operations (dialogs, clipboard, trash, file access) go through app commands which validate paths against user-granted roots.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

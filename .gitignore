@@ -1,0 +1,9 @@
+node_modules
+dist
+release
+src-tauri/target
+src-tauri/libmpv
+src-tauri/gen/schemas
+*.local
+.DS_Store
+Thumbs.db

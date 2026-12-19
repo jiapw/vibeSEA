@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VibeSEA",
+  "version": "0.12.0",
+  "identifier": "com.vibesea.app",
+  "build": {
+    "beforeDevCommand": "npm run dev:web",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build:web",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "VibeSEA",
+        "width": 1400,
+        "height": 880,
+        "minWidth": 900,
+        "minHeight": 560,
+        "center": true,
+        "dragDropEnabled": true,
+        "theme": "Dark",
+        "backgroundColor": "#101013"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data: blob:; media-src 'self' asset: http://asset.localhost blob:; connect-src 'self' ipc: http://ipc.localhost asset: http://asset.localhost; font-src 'self'; object-src 'none'; base-uri 'none'",
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": ["libmpv/libmpv-2.dll"],
+    "fileAssociations": [
+      {
+        "ext": ["jpg", "jpeg", "jfif", "png", "apng", "gif", "webp", "avif", "bmp", "svg", "tif", "tiff", "heic", "heif", "hdr", "rgbe", "exr"],
+        "name": "Image",
+        "description": "Image file",
+        "role": "Viewer",
+        "mimeType": "image/*"
+      },
+      {
+        "ext": ["mp4", "m4v", "webm", "ogv", "mov", "avi", "mkv", "flv", "wmv", "mpg", "mpeg", "3gp", "rmvb"],
+        "name": "Video",
+        "description": "Video file",
+        "role": "Viewer",
+        "mimeType": "video/*"
+      }
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Photography",
+    "shortDescription": "Fast, minimal image browser",
+    "longDescription": "VibeSEA is a fast, minimal, cross-platform image and video browser with a folder tree, a virtualized thumbnail grid and a zoomable viewer. Decoding is done natively by the platform webview (JPEG, PNG, GIF, WebP, AVIF, SVG, BMP, ICO) with a Rust thumbnail pipeline and disk cache.",
+    "linux": {
+      "deb": { "section": "graphics" }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "windows": {
+      "nsis": { "installMode": "currentUser" }
+    }
+  }
+}
