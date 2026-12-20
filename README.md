@@ -4,6 +4,8 @@ VibeSEA is a desktop image and video browser built with Tauri 2, Rust, React, an
 
 [File formats](#supported-file-formats) · [HDR and exposure](#hdr-images-and-exposure) · [Codecs](#video-and-audio-codecs) · [Shortcuts](#keyboard-and-mouse-shortcuts) · [Build instructions](#build-from-source)
 
+![VibeSEA showing two folder trees, ZIP archives, and a grid of 13 travel photos and two videos](docs/screenshots/library.webp)
+
 ## Quick start
 
 On Windows 10 or 11 x64, extract the portable ZIP and keep `VibeSEA.exe` and `libmpv-2.dll` together. Launch `VibeSEA.exe`, then choose **Open Folder** or drop folders and archives onto the sidebar. The app uses WebView2 and requires no separate `ffmpeg` or `ffprobe` executable.
@@ -50,6 +52,8 @@ The browser recognizes these extensions case-insensitively. A video extension id
 
 Open a Radiance or OpenEXR image and drag **Exposure** at the bottom of the viewer. Move left to reveal bright details or right to lift shadows. The slider runs from **−10 to +10 EV** in 0.1 EV steps. Each extra stop doubles the linear light level. For example, −2 EV reduces it to one quarter.
 
+![Ocean Sunset.hdr at 100% zoom with exposure set to −1.0 EV to reveal detail in the sunset](docs/screenshots/hdr-exposure.webp)
+
 - Press `[` or `]` to adjust exposure by half a stop. Double-click the slider or select the reset button to return to **0 EV**.
 - Exposure resets when you switch images. Grid thumbnails always use 0 EV. **Copy image** in the viewer copies the tone-mapped preview at the current exposure. The original file stays unchanged.
 - VibeSEA decodes once into memory, adjusts exposure in linear RGB, then applies a Reinhard curve and converts to sRGB. The result is an **SDR preview**. The exposure control applies only to RGBE and EXR files. Native HDR monitor output is currently unsupported.
@@ -57,6 +61,10 @@ Open a Radiance or OpenEXR image and drag **Exposure** at the bottom of the view
 For large files, the viewer keeps a floating-point preview up to 4,096 pixels on the long edge and about 8.4 megapixels. The information bar shows the original dimensions. The decoder accepts up to 512 MiB of decoded RGB or RGBA float data per image. Deep EXR, arbitrary channel layouts, and layer selection are unsupported.
 
 ## Video and audio codecs
+
+Open a video to play it in the viewer. Move the pointer to reveal the floating controls. Use the on-screen arrows to switch files or the keyboard arrows to seek 10 seconds.
+
+![A mountain time-lapse paused at four seconds with the timeline, volume, and fullscreen controls over the video](docs/screenshots/video-player.webp)
 
 These are selected decoders reported by libmpv `v0.41.0-920-gdd5d17d32` in the VibeSEA 0.12.0 Windows x64 portable release. Playback depends on the container, stream profile, and decoder build.
 
@@ -154,6 +162,10 @@ npm run build -- --config '{"bundle":{"resources":[]}}'
 ```
 
 Release bundles go to `src-tauri/target/release/bundle/`. For a frontend-only check on any platform, run `npm run typecheck` or `npm run build:web`. File access and playback commands require the Tauri desktop runtime.
+
+## Screenshot credits
+
+The screenshots show VibeSEA on Windows with a sample library. The photos come from [Unsplash](https://unsplash.com/license). The video clips are [Taryn Elliott’s beach footage](https://www.pexels.com/video/aerial-footage-of-a-beach-7618009/) and [Giuseppe Paoletti’s mountain time-lapse](https://www.pexels.com/video/time-lapse-of-moving-clouds-over-a-mountain-peak-12359608/). The HDR panorama is [The Sky Is On Fire by Greg Zaal](https://polyhaven.com/a/the_sky_is_on_fire).
 
 ## License
 
